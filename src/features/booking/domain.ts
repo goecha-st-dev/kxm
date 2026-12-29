@@ -37,3 +37,13 @@ export function formatTime(minutes: number): string {
   const hours = Math.floor(minutes / 60);
   return (hours % 12 || 12) + ':' + String(minutes % 60).padStart(2, '0') + (hours < 12 ? ' AM' : ' PM');
 }
+
+export type Access = 'guest' | 'account';
+export type PreviewVisit = Readonly<{ service: Service; dayId: string; dayLabel: string; start: number; access: Access }>;
+
+/** Preview only: build a visit from a verified sample slot, without reserving real inventory. */
+export function createPreviewVisit(service: Service, day: { id: string; label: string; busy: readonly Interval[] }, window: Interval, start: number, access: Access): PreviewVisit {
+  if (!availableStarts(window, service.minutes, day.busy).includes(start)) throw new RangeError('Selected slot is unavailable');
+  balanceCents(service.priceCents, service.depositCents);
+  return { service: { ...service }, dayId: day.id, dayLabel: day.label, start, access };
+}

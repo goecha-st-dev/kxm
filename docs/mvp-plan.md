@@ -24,3 +24,6 @@ feature → develop → staging → main. No direct push to release branches. Re
 
 ## Traceability
 Parent #1; foundation #6 #7 #8 #47; public experience #13 #18; scheduling #16 #17; migration #20 #44 #45; payments #21 #22; communication #23–#27; inventory #38 #39; QA #30–#33. Existing tickets stay open until full acceptance.
+
+## Development increment 2
+Sample visit review, change and cancel flow. One simulated visit per preview session; no real reservation or payment, no refund handling, no client identifiers, no persistence. Actual client appointment management requires authorized server routes and atomic rescheduling. Device QA remains required.
