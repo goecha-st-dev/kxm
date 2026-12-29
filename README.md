@@ -12,3 +12,6 @@ See [MVP plan](docs/mvp-plan.md) and GitHub issue #1. Never use real client data
 
 ## Settings preview
 Open Settings preview from the header to configure a fictional establishment name, address, business phone/email, website and arrival instructions. Saved values update studio, booking review and visit screens in memory. They reset on reload. This is not an authenticated administration interface. Do not enter real contact details. Production requires server authorization, persistence and public read projection.
+
+## Public development preview hosting
+GitHub Pages is for the fictional-data development preview only. In repository Settings → Pages select GitHub Actions as source; allow deployment from develop in the github-pages environment if required. A push to develop builds and audits, then publishes only the verified artifact from that exact revision. Staging/main pushes do not publish. The expected project site path is `/kxm/`; verify the actual deployment URL in Actions and compare `revision.txt`. Never enable real contact collection, client data, credentials, payments or backend integrations on this public preview. Before real data or production hosting, approve separate secure origins, authentication and infrastructure. Disable Pages or revert the deployment workflow if needed.

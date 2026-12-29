@@ -22,6 +22,8 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - name: Record preview revision
+        run: printf '%s\n' "$GITHUB_SHA" > dist/revision.txt
       - uses: actions/upload-artifact@v4
         with:
           name: kxm-dev-preview
@@ -41,3 +43,33 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm audit --audit-level=high
+
+  deploy-dev:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+    needs: [verify, dependency-audit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: kxm-dev-pages
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: kxm-dev-preview
+          path: dist
+      - name: Verify deployment revision
+        run: test "$(cat dist/revision.txt)" = "$GITHUB_SHA"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - name: Deploy development preview
+        id: deployment
+        uses: actions/deploy-pages@v4
