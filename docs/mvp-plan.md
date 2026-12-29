@@ -27,3 +27,6 @@ Parent #1; foundation #6 #7 #8 #47; public experience #13 #18; scheduling #16 #1
 
 ## Development increment 2
 Sample visit review, change and cancel flow. One simulated visit per preview session; no real reservation or payment, no refund handling, no client identifiers, no persistence. Actual client appointment management requires authorized server routes and atomic rescheduling. Device QA remains required.
+
+## Business profile — #49
+One canonical establishment profile separate from kxm branding. Name, structured address, phone, email, website and arrival instructions. Sample settings are accessible via a labeled preview entry only, not the client dock; memory-only edits and explicit save/discard. Production Settings requires stylist authorization and server persistence, audit and safe public projection. No real contact details entered or transmitted; no contact links activated. Future settings groups reuse existing service/hours/payment/notification/appearance tickets.

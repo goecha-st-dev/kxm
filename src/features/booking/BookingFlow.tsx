@@ -4,9 +4,12 @@ import { Button } from '@/components/ui/button';
 import { services, sampleDays, openingHours } from '@/config/demo';
 import { availableStarts, createPreviewVisit, type Access, type PreviewVisit, balanceCents, formatMoney, formatTime } from './domain';
 
+import { BusinessDetails } from '@/features/settings/BusinessDetails';
+import type { BusinessProfile } from '@/features/settings/businessProfile';
+
 const stages = ['Service', 'Time', 'Details', 'Review'];
 
-export function BookingFlow({ onBack, onComplete, initialVisit, active }: { onBack: () => void; onComplete: (visit: PreviewVisit) => void; initialVisit?: PreviewVisit; active: boolean }) {
+export function BookingFlow({ onBack, onComplete, initialVisit, active, profile }: { onBack: () => void; onComplete: (visit: PreviewVisit) => void; initialVisit?: PreviewVisit; active: boolean; profile: BusinessProfile }) {
   const [step, setStep] = useState(0);
   const [serviceId, setServiceId] = useState<string>(initialVisit?.service.id ?? services[0].id);
   const [dayId, setDayId] = useState<string>(initialVisit?.dayId ?? sampleDays[0].id);
@@ -46,6 +49,7 @@ export function BookingFlow({ onBack, onComplete, initialVisit, active }: { onBa
       <p>{day.label} · {start === null ? 'No time selected' : formatTime(start)} · {service.minutes} min</p>
       <dl className="summary"><div><dt>Sample price</dt><dd>{formatMoney(service.priceCents)}</dd></div><div><dt>Illustrative deposit</dt><dd>{formatMoney(service.depositCents)}</dd></div><div><dt>Remaining balance</dt><dd>{formatMoney(balanceCents(service.priceCents, service.depositCents))}</dd></div><div><dt>Booking path</dt><dd>{access === 'guest' ? 'Guest' : 'Account'}</dd></div></dl>
       <p className="muted">{service.mode === 'approval' ? 'This service would require stylist approval. Deposit timing for approval requests is not finalized.' : 'A live booking would require a verified deposit before confirmation.'}</p>
+      <BusinessDetails profile={profile}/>
     </div>}
     <Button className="primary-action" disabled={step >= 1 && !validStart} onClick={advance}>{step === 3 ? (initialVisit ? 'Save sample changes' : 'Finish demo review') : 'Continue'}<ArrowRight size={18} aria-hidden="true"/></Button>
   </section>;

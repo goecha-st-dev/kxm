@@ -3,7 +3,10 @@ import { CalendarDays, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { balanceCents, formatMoney, formatTime, type PreviewVisit } from './domain';
 
-export function VisitPanel({ visit, onBook, onChange, onCancel }: { visit: PreviewVisit | null; onBook: () => void; onChange: () => void; onCancel: () => void }) {
+import { BusinessDetails } from '@/features/settings/BusinessDetails';
+import type { BusinessProfile } from '@/features/settings/businessProfile';
+
+export function VisitPanel({ visit, onBook, onChange, onCancel, profile }: { profile: BusinessProfile; visit: PreviewVisit | null; onBook: () => void; onChange: () => void; onCancel: () => void }) {
   const [confirmCancel, setConfirmCancel] = useState(false);
   const [canceled, setCanceled] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -23,6 +26,7 @@ export function VisitPanel({ visit, onBook, onChange, onCancel }: { visit: Previ
       <div className="detail-line"><Clock size={19} aria-hidden="true"/>{formatTime(visit.start)} – {formatTime(visit.start + visit.service.minutes)}</div>
       <dl className="summary"><div><dt>Sample price</dt><dd>{formatMoney(visit.service.priceCents)}</dd></div><div><dt>Illustrative deposit</dt><dd>{formatMoney(visit.service.depositCents)}</dd></div><div><dt>Illustrative balance</dt><dd>{formatMoney(balanceCents(visit.service.priceCents, visit.service.depositCents))}</dd></div></dl>
       <p className="muted">No payment, real booking or account was created. This preview is stored only in this session and disappears on reload.</p>
+      <BusinessDetails profile={profile}/>
       <Button onClick={onChange}>Change sample appointment</Button>
       {!confirmCancel ? <Button variant="outline" onClick={() => setConfirmCancel(true)}>Cancel sample appointment</Button> : <div className="panel stack" role="group" aria-label="Confirm cancellation">
         <p>Remove this simulated visit? No real appointment or payment will be affected.</p>

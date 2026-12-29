@@ -61,3 +61,16 @@ p { line-height: 1.55; }
 .skip-link { position: absolute; left: 1rem; top: -5rem; padding: .75rem; z-index: 20; background: var(--card); color: var(--foreground); }
 .skip-link:focus { top: 1rem; }
 [hidden] { display: none !important; }
+
+.settings-group { min-width: 0; display: grid; gap: .85rem; }
+.settings-group legend { font-weight: 600; padding: 0 .35rem; }
+.settings-field { display: grid; gap: .35rem; font-size: .88rem; min-width: 0; }
+.settings-field input, .settings-field textarea { min-width: 0; width: 100%; border: 1px solid var(--border); border-radius: .5rem; padding: .7rem; background: var(--card); color: var(--foreground); font: inherit; min-height: 44px; }
+.settings-field input:focus-visible, .settings-field textarea:focus-visible { outline: 2px solid var(--foreground); outline-offset: 2px; }
+.settings-field [aria-invalid="true"] { border-color: #8c3030; }
+.field-error { color: #8c3030; }
+.settings-actions { display: grid; gap: .6rem; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.business-details { border-top: 1px solid var(--border); padding-top: 1rem; overflow-wrap: anywhere; }
+.business-details address { font-style: normal; }
+.business-details svg { flex-shrink: 0; }
+.arrival-text { white-space: pre-wrap; }
