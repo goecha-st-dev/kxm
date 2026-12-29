@@ -130,3 +130,26 @@ p { line-height: 1.55; }
   .settings-page .settings-group { padding: .5rem; }
   .settings-grid { gap: .4rem; }
 }
+
+.salon-dock { grid-template-columns: repeat(5,minmax(0,1fr)); }
+.salon-dock .dock-item { min-width:0; padding-inline:.15rem; font-size:.7rem; }
+.salon-shell .page:has(> div:not([hidden]) > .settings-page) { padding-bottom:calc(7rem + env(safe-area-inset-bottom)); }
+.salon-shell .settings-footer { bottom:calc(4.1rem + env(safe-area-inset-bottom)); }
+.salon-page { display:grid; gap:.65rem; min-width:0; }
+.salon-page h1 { font-size:1.85rem; }
+.salon-heading { display:flex; align-items:center; justify-content:space-between; gap:.5rem; }
+.salon-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); padding:.7rem; gap:.5rem; }
+.salon-metrics div { display:grid; gap:.2rem; }
+.salon-metrics strong { font-size:1.2rem; font-variant-numeric:tabular-nums; }
+.salon-metrics small { font-size:.72rem; }
+.salon-list { display:grid; gap:.6rem; padding:.75rem; }
+.salon-slot { display:grid; grid-template-columns:minmax(68px,auto) minmax(0,1fr) auto; align-items:center; gap:.65rem; min-height:56px; text-align:left; border:0; border-bottom:1px solid var(--border); padding:.45rem 0; color:var(--foreground); background:transparent; }
+.salon-slot:last-child { border-bottom:0; }
+.slot-time,.slot-info { display:grid; gap:.2rem; min-width:0; overflow-wrap:anywhere; }
+.slot-time { font-size:.85rem; font-variant-numeric:tabular-nums; }
+.slot-time small,.slot-info small { font-size:.74rem; }
+.salon-shortcuts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
+.salon-back { justify-self:start; }
+.salon-menu { justify-content:flex-start; text-align:left; }
+.salon-menu svg:last-child { margin-left:auto; }
+.settings-field select { min-height:44px; width:100%; min-width:0; border:1px solid var(--border); border-radius:var(--radius-sm); padding:.5rem; font-size:16px; color:var(--foreground); background:var(--card); }

@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { ClientShell, type ClientView } from '@/components/layout/ClientShell';
+import { ClientShell } from '@/components/layout/ClientShell';
+import { readView, isSalonView, type AppView } from '@/config/navigation';
+import { SalonWorkspace } from '@/features/salon/SalonWorkspace';
 import { Button } from '@/components/ui/button';
 import { BookingFlow } from '@/features/booking/BookingFlow';
 import { VisitPanel } from '@/features/booking/VisitPanel';
@@ -10,24 +12,19 @@ import { emptyBusinessProfile } from '@/features/settings/businessProfile';
 import { services } from '@/config/demo';
 import { formatMoney, type PreviewVisit } from '@/features/booking/domain';
 
-function readView(): ClientView {
-  const value = window.location.hash.slice(1);
-  return value === 'book' || value === 'visits' || value === 'about' || value === 'settings' ? value : 'home';
-}
-
 export default function App() {
-  const [view, setView] = useState<ClientView>(readView);
+  const [view, setView] = useState<AppView>(() => readView(window.location.hash));
   const [profile, setProfile] = useState(emptyBusinessProfile);
   const [visit, setVisit] = useState<PreviewVisit | null>(null);
   const [draft, setDraft] = useState<{ key: number; initial?: PreviewVisit } | null>(null);
   useEffect(() => {
-    const sync = () => { setView(readView()); window.scrollTo({ top: 0, behavior: 'auto' }); };
+    const sync = () => { setView(readView(window.location.hash)); window.scrollTo({ top: 0, behavior: 'auto' }); };
     window.addEventListener('hashchange', sync);
     return () => window.removeEventListener('hashchange', sync);
   }, []);
-  function navigate(next: ClientView) {
+  function navigate(next: AppView) {
     setView(next);
-    if (readView() !== next) window.location.hash = next;
+    if (readView(window.location.hash) !== next) window.location.hash = next;
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
   function beginChange() {
@@ -47,6 +44,7 @@ export default function App() {
     {(!visit || editing) && <div hidden={view !== 'book'}><BookingFlow key={draft?.key ?? 0} active={view === 'book'} profile={profile} initialVisit={draft?.initial} onBack={() => { if (editing) { setDraft(null); navigate('visits'); } else navigate('home'); }} onComplete={complete}/></div>}
     {view === 'visits' && <VisitPanel profile={profile} visit={visit} onBook={() => navigate('book')} onChange={beginChange} onCancel={cancel}/>}
     {view === 'about' && <section className="stack"><h1>The studio</h1><div className="panel stack"><h2>Personal, intentional service</h2><p>One client per appointment block, with a warm and welcoming experience.</p><BusinessDetails profile={profile}/><p className="muted">Approved portfolio assets will be added during discovery.</p><Button onClick={() => navigate(visit ? 'visits' : 'book')}>{visit ? 'View my visit' : 'Explore appointments'}</Button></div></section>}
+    <div hidden={!isSalonView(view) || view === 'settings'}><SalonWorkspace view={view} onNavigate={navigate} profile={profile} visit={visit}/></div>
     <div hidden={view !== 'settings'}><BusinessSettings profile={profile} onSave={setProfile}/></div>
   </ClientShell>;
 }
