@@ -1,4 +1,30 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--foreground);
+  --color-secondary: var(--surface);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--surface);
+  --color-muted-foreground: var(--muted);
+  --color-accent: var(--surface);
+  --color-accent-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--foreground);
+  --color-destructive: var(--destructive);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
 :root {
   font-family: "Inter Variable", Inter, system-ui, sans-serif;
   color: #373f2a;
@@ -11,6 +37,7 @@
   --primary: #deb398;
   --border: #d3c0a9;
   --radius: .75rem;
+  --destructive: #8c3030;
   font-synthesis: none;
 }
 * { box-sizing: border-box; }
@@ -38,7 +65,7 @@ p { line-height: 1.55; }
 .ui-button-default { background:var(--primary); color:var(--foreground); }
 .ui-button-outline { background:var(--card); border-color:var(--border); color:var(--foreground); }
 .ui-button-ghost { background:transparent; color:var(--foreground); }
-.ui-button-danger { background:#8c3030; color:white; }
+.ui-button-danger { background:var(--destructive); color:white; }
 .ui-button-sm { padding:.4rem .7rem; }
 .primary-action { width:100%; }
 .dock { position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:min(100%,760px); display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); background:var(--background); border-top:1px solid var(--border); padding:.4rem .5rem max(.4rem,env(safe-area-inset-bottom)); z-index:10; }
@@ -67,8 +94,8 @@ p { line-height: 1.55; }
 .settings-field { display: grid; gap: .35rem; font-size: .88rem; min-width: 0; }
 .settings-field input, .settings-field textarea { min-width: 0; width: 100%; border: 1px solid var(--border); border-radius: .5rem; padding: .7rem; background: var(--card); color: var(--foreground); font: inherit; min-height: 44px; }
 .settings-field input:focus-visible, .settings-field textarea:focus-visible { outline: 2px solid var(--foreground); outline-offset: 2px; }
-.settings-field [aria-invalid="true"] { border-color: #8c3030; }
-.field-error { color: #8c3030; }
+.settings-field [aria-invalid="true"] { border-color: var(--destructive); }
+.field-error { color: var(--destructive); }
 .settings-actions { display: grid; gap: .6rem; grid-template-columns: repeat(2,minmax(0,1fr)); }
 .business-details { border-top: 1px solid var(--border); padding-top: 1rem; overflow-wrap: anywhere; }
 .business-details address { font-style: normal; }
